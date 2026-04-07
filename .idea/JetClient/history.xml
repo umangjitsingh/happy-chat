@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="History">
+    <option name="requestHistoryStates">
+      <list>
+        <requestHistoryState>
+          <option name="dateTime" value="1775333564220" />
+          <option name="id" value="2746a063-3aa6-4918-94f3-e988cd1f6070" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &quot;username&quot;: &quot;lakha&quot;,&#10;  &quot;email&quot;: &quot;lakha@gmail.com&quot;,&#10;  &quot;password&quot;: &quot;lakha&quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="10ff08e7-5198-4bd8-b85b-80e42424e260" />
+              <option name="method" value="POST" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:8080/api/auth/register" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="bodyBytesBase64" value="eyJtZXNzYWdlIjoiSW50ZXJuYWwgU2VydmVyIEVycm9yIiwiZXJyb3IiOnt9fQ==" />
+              <option name="bodyString" value="{&#10;  &quot;message&quot;: &quot;Internal Server Error&quot;,&#10;  &quot;error&quot;: {}&#10;}" />
+              <option name="code" value="500" />
+              <option name="connectionEstablishingTime" value="266" />
+              <option name="contentType" value="application/json; charset=utf-8" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="X-Powered-By" />
+                    <option name="value" value="Express" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Content-Type" />
+                    <option name="value" value="application/json; charset=utf-8" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Content-Length" />
+                    <option name="value" value="46" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="ETag" />
+                    <option name="value" value="W/&quot;2e-Kh7kPkRq0AkznmTTq1QfW6jo3jA&quot;" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Sat, 04 Apr 2026 20:12:44 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="2746a063-3aa6-4918-94f3-e988cd1f6070" />
+              <option name="message" value="Internal Server Error" />
+              <option name="prettyResponseType" value="JSON" />
+              <option name="rawBodyString" value="{&quot;message&quot;:&quot;Internal Server Error&quot;,&quot;error&quot;:{}}" />
+              <option name="size" value="46" />
+              <option name="time" value="302" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+        <requestHistoryState>
+          <option name="dateTime" value="1775333782691" />
+          <option name="id" value="28e7d761-b73d-4658-94d6-4398b14d992a" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &quot;username&quot;: &quot;lakha&quot;,&#10;  &quot;email&quot;: &quot;lakha@gmail.com&quot;,&#10;  &quot;password&quot;: &quot;lakha&quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="10ff08e7-5198-4bd8-b85b-80e42424e260" />
+              <option name="method" value="POST" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:8080/api/auth/register" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="bodyBytesBase64" value="eyJtZXNzYWdlIjoiSW50ZXJuYWwgU2VydmVyIEVycm9yIiwiZXJyb3IiOnt9fQ==" />
+              <option name="bodyString" value="{&#10;  &quot;message&quot;: &quot;Internal Server Error&quot;,&#10;  &quot;error&quot;: {}&#10;}" />
+              <option name="code" value="500" />
+              <option name="connectionEstablishingTime" value="5" />
+              <option name="contentType" value="application/json; charset=utf-8" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="X-Powered-By" />
+                    <option name="value" value="Express" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Content-Type" />
+                    <option name="value" value="application/json; charset=utf-8" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Content-Length" />
+                    <option name="value" value="46" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="ETag" />
+                    <option name="value" value="W/&quot;2e-Kh7kPkRq0AkznmTTq1QfW6jo3jA&quot;" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Sat, 04 Apr 2026 20:16:22 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="28e7d761-b73d-4658-94d6-4398b14d992a" />
+              <option name="message" value="Internal Server Error" />
+              <option name="prettyResponseType" value="JSON" />
+              <option name="rawBodyString" value="{&quot;message&quot;:&quot;Internal Server Error&quot;,&quot;error&quot;:{}}" />
+              <option name="size" value="46" />
+              <option name="time" value="10" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+        <requestHistoryState>
+          <option name="dateTime" value="1775333989772" />
+          <option name="id" value="61a5018b-32ad-44c3-90a7-8a283fc6455c" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &quot;username&quot;: &quot;lakha&quot;,&#10;  &quot;email&quot;: &quot;lakha@gmail.com&quot;,&#10;  &quot;password&quot;: &quot;lakha&quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="10ff08e7-5198-4bd8-b85b-80e42424e260" />
+              <option name="method" value="POST" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:8080/api/auth/register" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="bodyBytesBase64" value="eyJtZXNzYWdlIjoiVXNlciBjcmVhdGVkIHN1Y2Nlc3NmdWxseSIsInVzZXIiOnsidXNlcm5hbWUiOiJsYWtoYSIsImVtYWlsIjoibGFraGFAZ21haWwuY29tIiwicGFzc3dvcmQiOiIkMmIkMDgkb0MxSTZ2ZU9vNXFreENCWmdYb1JmLk44cFAwcVBlclF5Mk1tckhucGEwZVB4bXoxM1FRVzYiLCJfaWQiOiI2OWQxNzI2NTA4YjY4ZGZlYTNjNTI5MDUiLCJfX3YiOjB9fQ==" />
+              <option name="bodyString" value="{&#10;  &quot;message&quot;: &quot;User created successfully&quot;,&#10;  &quot;user&quot;: {&#10;    &quot;username&quot;: &quot;lakha&quot;,&#10;    &quot;email&quot;: &quot;lakha@gmail.com&quot;,&#10;    &quot;password&quot;: &quot;$2b$08$oC1I6veOo5qkxCBZgXoRf.N8pP0qPerQy2MmrHnpa0ePxmz13QQW6&quot;,&#10;    &quot;_id&quot;: &quot;69d1726508b68dfea3c52905&quot;,&#10;    &quot;__v&quot;: 0&#10;  }&#10;}" />
+              <option name="code" value="201" />
+              <option name="connectionEstablishingTime" value="4" />
+              <option name="contentType" value="application/json; charset=utf-8" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="X-Powered-By" />
+                    <option name="value" value="Express" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Set-Cookie" />
+                    <option name="value" value="token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDE3MjY1MDhiNjhkZmVhM2M1MjkwNSIsImlhdCI6MTc3NTMzMzk4OSwiZXhwIjoxNzc1NDIwMzg5fQ.x96tbj4gevnG1Ho6Mp_D9S9NgI1BVFCkRrWBaHNKYKE; Max-Age=86400; Path=/; Expires=Sun, 05 Apr 2026 20:19:49 GMT; HttpOnly; SameSite=Strict" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Content-Type" />
+                    <option name="value" value="application/json; charset=utf-8" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Content-Length" />
+                    <option name="value" value="208" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="ETag" />
+                    <option name="value" value="W/&quot;d0-+Nd28akgbcpKOFwR2NSVXAahvsg&quot;" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Sat, 04 Apr 2026 20:19:49 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="61a5018b-32ad-44c3-90a7-8a283fc6455c" />
+              <option name="message" value="Created" />
+              <option name="prettyResponseType" value="JSON" />
+              <option name="rawBodyString" value="{&quot;message&quot;:&quot;User created successfully&quot;,&quot;user&quot;:{&quot;username&quot;:&quot;lakha&quot;,&quot;email&quot;:&quot;lakha@gmail.com&quot;,&quot;password&quot;:&quot;$2b$08$oC1I6veOo5qkxCBZgXoRf.N8pP0qPerQy2MmrHnpa0ePxmz13QQW6&quot;,&quot;_id&quot;:&quot;69d1726508b68dfea3c52905&quot;,&quot;__v&quot;:0}}" />
+              <option name="size" value="208" />
+              <option name="time" value="263" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+        <requestHistoryState>
+          <option name="dateTime" value="1775334033450" />
+          <option name="id" value="21c30af9-de65-4822-ab2e-a92284a2047f" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &#10;  &quot;email&quot;: &quot;lakha@gmail.com&quot;,&#10;  &quot;password&quot;: &quot;lakha&quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="10ff08e7-5198-4bd8-b85b-80e42424e260" />
+              <option name="method" value="POST" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:8080/api/auth/login" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="bodyBytesBase64" value="eyJtZXNzYWdlIjoiTG9naW4gc3VjY2Vzc2Z1bCIsInVzZXIiOnsiX2lkIjoiNjlkMTcyNjUwOGI2OGRmZWEzYzUyOTA1IiwidXNlcm5hbWUiOiJsYWtoYSIsImVtYWlsIjoibGFraGFAZ21haWwuY29tIiwicGFzc3dvcmQiOiIkMmIkMDgkb0MxSTZ2ZU9vNXFreENCWmdYb1JmLk44cFAwcVBlclF5Mk1tckhucGEwZVB4bXoxM1FRVzYiLCJfX3YiOjB9fQ==" />
+              <option name="bodyString" value="{&#10;  &quot;message&quot;: &quot;Login successful&quot;,&#10;  &quot;user&quot;: {&#10;    &quot;_id&quot;: &quot;69d1726508b68dfea3c52905&quot;,&#10;    &quot;username&quot;: &quot;lakha&quot;,&#10;    &quot;email&quot;: &quot;lakha@gmail.com&quot;,&#10;    &quot;password&quot;: &quot;$2b$08$oC1I6veOo5qkxCBZgXoRf.N8pP0qPerQy2MmrHnpa0ePxmz13QQW6&quot;,&#10;    &quot;__v&quot;: 0&#10;  }&#10;}" />
+              <option name="code" value="200" />
+              <option name="connectionEstablishingTime" value="4" />
+              <option name="contentType" value="application/json; charset=utf-8" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="X-Powered-By" />
+                    <option name="value" value="Express" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Set-Cookie" />
+                    <option name="value" value="token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDE3MjY1MDhiNjhkZmVhM2M1MjkwNSIsImlhdCI6MTc3NTMzNDAzMywiZXhwIjoxNzc1NDIwNDMzfQ.S9sSgaZcuSiJ7-rT1w9yuAmmgfVhbbJg3mlODpnUmoQ; Max-Age=86400; Path=/; Expires=Sun, 05 Apr 2026 20:20:33 GMT; HttpOnly; SameSite=Strict" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Content-Type" />
+                    <option name="value" value="application/json; charset=utf-8" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Content-Length" />
+                    <option name="value" value="199" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="ETag" />
+                    <option name="value" value="W/&quot;c7-aqCD+NsvatHQZNCw4JKwurC8brU&quot;" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Sat, 04 Apr 2026 20:20:33 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="21c30af9-de65-4822-ab2e-a92284a2047f" />
+              <option name="message" value="OK" />
+              <option name="prettyResponseType" value="JSON" />
+              <option name="rawBodyString" value="{&quot;message&quot;:&quot;Login successful&quot;,&quot;user&quot;:{&quot;_id&quot;:&quot;69d1726508b68dfea3c52905&quot;,&quot;username&quot;:&quot;lakha&quot;,&quot;email&quot;:&quot;lakha@gmail.com&quot;,&quot;password&quot;:&quot;$2b$08$oC1I6veOo5qkxCBZgXoRf.N8pP0qPerQy2MmrHnpa0ePxmz13QQW6&quot;,&quot;__v&quot;:0}}" />
+              <option name="size" value="199" />
+              <option name="time" value="105" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+        <requestHistoryState>
+          <option name="dateTime" value="1775334935719" />
+          <option name="id" value="3103ebfa-1c44-4d7f-b1ce-65a86fb8386b" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &#10;  &quot;email&quot;: &quot;lakha@gmail.com&quot;,&#10;  &quot;password&quot;: &quot;lakha&quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="10ff08e7-5198-4bd8-b85b-80e42424e260" />
+              <option name="method" value="GET" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:8080/api/auth/logout" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="bodyBytesBase64" value="eyJtZXNzYWdlIjoiTG9nb3V0IHN1Y2Nlc3NmdWwifQ==" />
+              <option name="bodyString" value="{&#10;  &quot;message&quot;: &quot;Logout successful&quot;&#10;}" />
+              <option name="code" value="200" />
+              <option name="connectionEstablishingTime" value="3" />
+              <option name="contentType" value="application/json; charset=utf-8" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="X-Powered-By" />
+                    <option name="value" value="Express" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Set-Cookie" />
+                    <option name="value" value="token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Content-Type" />
+                    <option name="value" value="application/json; charset=utf-8" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Content-Length" />
+                    <option name="value" value="31" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="ETag" />
+                    <option name="value" value="W/&quot;1f-vYmtThEV0qgPmOaoi5WLoJuDA80&quot;" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Sat, 04 Apr 2026 20:35:35 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="3103ebfa-1c44-4d7f-b1ce-65a86fb8386b" />
+              <option name="message" value="OK" />
+              <option name="prettyResponseType" value="JSON" />
+              <option name="rawBodyString" value="{&quot;message&quot;:&quot;Logout successful&quot;}" />
+              <option name="size" value="31" />
+              <option name="time" value="179" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+      </list>
+    </option>
+  </component>
+</project>
