@@ -6,6 +6,7 @@ import {sendOtpToPhoneNumber} from "../services/twilio.js";
 import {generateToken} from "../config/jwt.js";
 import {uploadImageCloudinary} from "../services/cloudinary.js";
 import blacklistedTokenModel from "../models/blacklistedToken.model.js";
+import ConversationModel from "../models/conversation.model.js";
 
 const COOKIE_OPTIONS = {
     httpOnly: true,
@@ -138,16 +139,16 @@ export async function verifyOtp(req, res) {
 }
 
 export async function getMe(req, res) {
-    try{
+    try {
         // const user = req.user; do not display user from this right away as it may have been updated but token was created at the time of login , so it will give old data
         // always use id of login user and fetch from db with that data
-        const userId= req.user._id
+        const userId = req.user._id
         const user = await UserModel.findById(userId).select("username about profilePicture email phoneNumber phonePrefix isVerified");
-        if(!user){
+        if (!user) {
             return res.status(404).json({message: "User not found"});
         }
         return res.status(200).json(user);
-    }catch (e) {
+    } catch (e) {
         return res.status(500).json({message: "Internal Server Error", error: e.message});
     }
 }
@@ -156,11 +157,11 @@ export async function updateProfile(req, res) {
     try {
         // console.log("Update profile request received");
 
-        const { username, about } = req.body;
+        const {username, about} = req.body;
         const loggedInUser = req.user;
 
         if (!loggedInUser) {
-            return res.status(404).json({ message: "User not found" });
+            return res.status(404).json({message: "User not found"});
         }
 
         // ---------------- VALIDATION ----------------
@@ -215,16 +216,16 @@ export async function updateProfile(req, res) {
     }
 }
 
-export async function logout(req,res){
-    try{
+export async function logout(req, res) {
+    try {
         const token = req.cookies.token;
-        if (!token) return res.status(400).json({ message: "No token to logout" });
+        if (!token) return res.status(400).json({message: "No token to logout"});
         await blacklistedTokenModel.create({token});
-        console.log(`${token} is blacklisted` );
+        console.log(`${token} is blacklisted`);
 
-        res.clearCookie("token",token);
-        return res.status(200).json({message:"User logged out successfully"});
-    }catch (e) {
+        res.clearCookie("token", token);
+        return res.status(200).json({message: "User logged out successfully"});
+    } catch (e) {
         return res.status(500).json({message: `Logout error: ${e.message}`});
     }
 }
@@ -241,29 +242,62 @@ export async function getFriendProfile(req, res) {
     }
 }
 
-export async function getAllUsers(req, res) {
+export async function getAllUsersWithConversationWithLoggedInUser(req, res) {
     try {
         const page = Number(req.query.page) || 1;
         const limit = Number(req.query.limit) || 20;
         const skip = (page - 1) * limit;
 
+        // 1. Fetch users (excluding logged-in)
         const users = await UserModel.find({
-            _id: { $ne: req.user._id }   // exclude logged-in user
+            _id: { $ne: req.user._id }
         })
-            .select("username about profilePicture")
-            .sort({ createdAt: -1 })        // newest first
+            .select("username about profilePicture lastSeen isOnline phoneNumber phonePrefix")
+            .sort({ createdAt: -1 })
             .skip(skip)
-            .limit(limit);
+            .limit(limit)
+            .lean();
 
         const totalUsers = await UserModel.countDocuments({
             _id: { $ne: req.user._id }
         });
 
+        // Extract user IDs for batch conversation lookup
+        const userIds = users.map(u => u._id);
+
+        // 2. Fetch all conversations in ONE query (fixes N+1 problem)
+        const conversations = await ConversationModel.find({
+            $and: [
+                { participants: req.user._id },
+                { participants: { $in: userIds } }
+            ]
+        })
+            .populate({
+                path: "lastMessage",
+                select: "content createdAt sender receiver"
+            })
+            .lean();
+
+        // Convert conversations into a map for O(1) lookup
+        const conversationMap = new Map();
+        conversations.forEach(conv => {
+            const otherUserId = conv.participants.find(
+                id => id.toString() !== req.user._id.toString()
+            );
+            conversationMap.set(otherUserId.toString(), conv);
+        });
+
+        // 3. Attach conversation to each user
+        const usersWithConversation = users.map(user => ({
+            ...user,
+            conversation: conversationMap.get(user._id.toString()) || null
+        }));
+
         return res.status(200).json({
             page,
             totalPages: Math.ceil(totalUsers / limit),
             totalUsers,
-            users
+            users: usersWithConversation
         });
 
     } catch (e) {

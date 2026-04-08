@@ -1,12 +1,12 @@
 import express from "express";
-import { logout,
+import {
+    logout,
     sendOtp,
     updateProfile,
     verifyOtp,
     getMe,
     getFriendProfile,
-    getAllUsers
-} from "../controllers/user.controller.js";
+   getAllUsersWithConversationWithLoggedInUser} from "../controllers/user.controller.js";
 import {authM} from "../middleware/authM.js";
 import {upload} from "../middleware/multer.js";
 
@@ -24,7 +24,7 @@ userRouter.post("/edit/profile", authM, upload.single('profilePicture'), updateP
 userRouter.get("/get-friend-profile/:id", authM, getFriendProfile)
 
 // USERS LIST
-userRouter.get("/all", authM, getAllUsers);
+userRouter.get("/all", authM, getAllUsersWithConversationWithLoggedInUser);
 
 
 
