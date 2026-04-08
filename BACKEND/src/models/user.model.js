@@ -1,11 +1,10 @@
-
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
     {
         // Phone-based onboarding (optional at schema level)
         phoneNumber: {
-            type: Number,
+            type: String,
             // no "required" here – controller decides when it's needed
             unique: true,
             sparse: true, // allows many users without phoneNumber
@@ -42,20 +41,20 @@ const userSchema = new mongoose.Schema(
             type: Date,
         },
 
-        // You can also add phoneOtp if you plan SMS OTP
-        phoneOtp: {
-            type: String,
-        },
 
         phoneOtpExpiry: {
             type: Date,
         },
 
         // Profile fields (optional, can be completed later)
+
         username: {
             type: String,
             trim: true,
+            minLength:2,
+            maxLength:40
         },
+
 
         profilePicture: {
             type: String,
@@ -84,12 +83,15 @@ const userSchema = new mongoose.Schema(
             default: false,
         },
     },
-    { timestamps: true }
+    {
+        timestamps: true
+    }
 );
 
 // Optional: ensure at least one of email or phone exists on "complete" users
 // You can add this later if you introduce a "completed" flag.
 
 const UserModel = mongoose.model("User", userSchema);
+
 export default UserModel;
 

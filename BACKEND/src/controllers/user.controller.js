@@ -1,156 +1,276 @@
-// import bcrypt from "bcrypt";
-// import userModel from "../models/user.model.js";
-// import {generateToken} from "../config/jwt.js";
-// import blacklistedTokenModel from "../models/blacklistedToken.model.js";
-
-// export async function register(req, res){
-//     try{
-//         const { email, password, username } = req.body;
-//         if(!email || !password || !username) return res.status(400).json({message:"All fields are required"});
-//
-//         const isUserAlreadyPresent = await userModel.findOne({
-//             $or: [{username}, {email}]
-//         });
-//
-//         if (isUserAlreadyPresent) {
-//             return res.status(400).json({message: "User already present"});
-//         }
-//
-//         const hashPassword=await bcrypt.hash(password,8);
-//         const user=await userModel.create({username,email,password:hashPassword});
-//
-//         const token=generateToken(user._id);
-//
-//         // Secure cookie options for production
-//         const cookieOptions = {
-//             httpOnly: true,        // Prevents JavaScript access (XSS protection)
-//             secure: process.env.NODE_ENV === 'production',  // Only send over HTTPS in production
-//             sameSite: 'strict',    // CSRF protection - prevents cross-site requests
-//             maxAge: 24 * 60 * 60 * 1000,  // 1 day (matches JWT expiration)
-//             path: '/'              // Available across entire domain
-//         };
-//
-//         res.cookie("token", token, cookieOptions);
-//         return res.status(201).json({message:"User created successfully", user});
-//
-//     }catch (e) {
-//         return res.status(500).json({message:"Internal Server Error",error: e});
-//     }
-// }
-//
-// export async function login(req, res){
-//     try{
-//         const { email, password } = req.body;
-//         if(!email || !password) return res.status(400).json({message:"All fields are required"});
-//
-//         const user=await userModel.findOne({email});
-//         if(!user) return res.status(404).json({message:"User not found"});
-//
-//         const isPasswordMatch=await bcrypt.compare(password,user.password);
-//         if(!isPasswordMatch) return res.status(401).json({message:"Invalid credentials"});
-//
-//         const token=generateToken(user._id);
-//         const cookieOptions = {
-//             httpOnly: true,        // Prevents JavaScript access (XSS protection)
-//             secure: process.env.NODE_ENV === 'production',  // Only send over HTTPS in production
-//             sameSite: 'strict',    // CSRF protection - prevents cross-site requests
-//             maxAge: 24 * 60 * 60 * 1000,  // 1 day (matches JWT expiration)
-//             path: '/'              // Available across entire domain
-//         };
-//         res.cookie("token",token,cookieOptions);
-//         return res.status(200).json({message:"Login successful", user});
-//     }catch (e) {
-//         return res.status(500).json({message:"Internal Server Error",error: e});
-//     }
-// }
-//
-// export async function logout(req, res){
-//     try{
-//         const token=req.cookies.token;
-//
-//         if(!token) return res.status(400).json({message:"No token found"});
-//         if(token) await blacklistedTokenModel.create({token});
-//         res.clearCookie("token");
-//         return res.status(200).json({message:"Logout successful"});
-//     }catch (e) {
-//         return res.status(500).json({message:"Internal Server Error",error: e});
-//     }
-//
-// }
-//
-
-
-import otpGenerator from "../config/otpGenerator.js";
+import {verifyOtpTwilio} from "../services/twilio.js";
 import UserModel from "../models/user.model.js";
+import otpGenerator from "../config/otpGenerator.js";
 import {sendOtpToMail} from "../services/nodemailer.js";
 import {sendOtpToPhoneNumber} from "../services/twilio.js";
+import {generateToken} from "../config/jwt.js";
+import {uploadImageCloudinary} from "../services/cloudinary.js";
+import blacklistedTokenModel from "../models/blacklistedToken.model.js";
+
+const COOKIE_OPTIONS = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    maxAge: 10 * 24 * 60 * 60 * 1000,
+    path: "/",
+};
 
 export async function sendOtp(req, res) {
     try {
         const {phoneNumber, phonePrefix, email} = req.body;
 
-        // 1. Validate input
         if (!email && (!phoneNumber || !phonePrefix)) {
             return res.status(400).json({message: "Email or phone details are required"});
         }
 
-        // 2. Generate OTP + expiry
-        const otp = otpGenerator();
-        const expiry = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes
-
-        // ---------------- EMAIL OTP FLOW ----------------
+        // ---------------- EMAIL FLOW ----------------
         if (email) {
-            const existingUser = await UserModel.findOne({email});
+            const normalizedEmail = String(email).toLowerCase().trim();
 
-            const user = existingUser
-                ? existingUser
-                : await UserModel.create({email});
+            let user = await UserModel.findOne({email: normalizedEmail});
+            if (!user) user = await UserModel.create({email: normalizedEmail});
+
+            const otp = otpGenerator();
+            const expiry = new Date(Date.now() + 5 * 60 * 1000);
 
             user.emailOtp = otp;
             user.emailOtpExpiry = expiry;
             await user.save();
 
-            await sendOtpToMail(email, otp);
+            await sendOtpToMail(normalizedEmail, otp);
 
             return res.status(200).json({
                 message: "OTP sent to your email",
-                email
+                email: normalizedEmail,
             });
         }
 
-        // ---------------- PHONE OTP FLOW ----------------
-        const existingUser = await UserModel.findOne({phoneNumber});
+        // ---------------- PHONE FLOW (TWILIO VERIFY) ----------------
+        const normalizedPhoneNumber = String(phoneNumber);
+        const normalizedPrefix = String(phonePrefix);
+        const fullPhoneNumber = `${normalizedPrefix}${normalizedPhoneNumber}`;
 
-        const user = existingUser
-            ? existingUser
-            : await UserModel.create({phoneNumber, phonePrefix});
+        let user = await UserModel.findOne({phoneNumber: normalizedPhoneNumber, phonePrefix: normalizedPrefix});
+        if (!user) {
+            user = await UserModel.create({
+                phoneNumber: normalizedPhoneNumber,
+                phonePrefix: normalizedPrefix,
+            });
+        }
 
-        const fullPhoneNumber = `${phonePrefix}${phoneNumber}`;
-
-        user.phoneOtp = otp;
-        user.phoneOtpExpiry = expiry;
-        await user.save();
-
+        // No OTP saved in DB for phone
         await sendOtpToPhoneNumber(fullPhoneNumber);
 
         return res.status(200).json({
             message: "OTP sent successfully",
-            phoneNumber: fullPhoneNumber
+            phoneNumber: fullPhoneNumber,
         });
 
     } catch (e) {
-        console.error(e);
-        return res.status(500).json({
-            message: "Internal Server Error",
-            error: e.message
-        });
+        console.error("SEND OTP ERROR:", e);
+        return res.status(500).json({message: "Internal Server Error", error: e.message});
     }
 }
 
 export async function verifyOtp(req, res) {
     try {
+        const {email, phoneNumber, phonePrefix, otp} = req.body;
+
+        if (!otp) return res.status(400).json({message: "OTP is required"});
+
+        // ---------------- EMAIL FLOW ----------------
+        if (email) {
+            const normalizedEmail = String(email).toLowerCase().trim();
+            const user = await UserModel.findOne({email: normalizedEmail});
+
+            if (!user) return res.status(404).json({message: "User not found"});
+
+            const now = Date.now();
+
+            if (!user.emailOtp || !user.emailOtpExpiry || now > user.emailOtpExpiry) {
+                return res.status(401).json({message: "OTP has expired"});
+            }
+
+            if (String(user.emailOtp) !== String(otp)) {
+                return res.status(401).json({message: "Invalid OTP"});
+            }
+
+            user.isVerified = true;
+            user.emailOtp = null;
+            user.emailOtpExpiry = null;
+            await user.save();
+
+            const token = generateToken(user._id);
+            res.cookie("token", token, COOKIE_OPTIONS);
+
+            return res.status(200).json({
+                message: "Email OTP verified successfully",
+                email: normalizedEmail,
+            });
+        }
+
+        // ---------------- PHONE FLOW (TWILIO VERIFY) ----------------
+        const fullPhoneNumber = `${phonePrefix}${phoneNumber}`;
+        const user = await UserModel.findOne({phoneNumber, phonePrefix});
+
+        if (!user) return res.status(404).json({message: "User not found"});
+
+        const twilioResult = await verifyOtpTwilio(fullPhoneNumber, otp);
+
+        if (twilioResult.status !== "approved") {
+            return res.status(401).json({message: "Invalid or expired OTP"});
+        }
+
+        user.isVerified = true;
+        await user.save();
+
+        const token = generateToken(user._id);
+        res.cookie("token", token, COOKIE_OPTIONS);
+
+        return res.status(200).json({
+            message: "Phone OTP verified successfully",
+        });
 
     } catch (e) {
+        console.error("VERIFY OTP ERROR:", e);
+        return res.status(500).json({message: "Internal Server Error", error: e.message});
+    }
+}
 
+export async function getMe(req, res) {
+    try{
+        // const user = req.user; do not display user from this right away as it may have been updated but token was created at the time of login , so it will give old data
+        // always use id of login user and fetch from db with that data
+        const userId= req.user._id
+        const user = await UserModel.findById(userId).select("username about profilePicture email phoneNumber phonePrefix isVerified");
+        if(!user){
+            return res.status(404).json({message: "User not found"});
+        }
+        return res.status(200).json(user);
+    }catch (e) {
+        return res.status(500).json({message: "Internal Server Error", error: e.message});
+    }
+}
+
+export async function updateProfile(req, res) {
+    try {
+        // console.log("Update profile request received");
+
+        const { username, about } = req.body;
+        const loggedInUser = req.user;
+
+        if (!loggedInUser) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        // ---------------- VALIDATION ----------------
+        if (username) {
+            if (username.length < 2 || username.length > 40) {
+                return res.status(400).json({
+                    message: "Username must be between 2 and 40 characters"
+                });
+            }
+            loggedInUser.username = username;
+        }
+
+        if (about) {
+            if (about.length < 2 || about.length > 200) {
+                return res.status(400).json({
+                    message: "About must be between 2 and 200 characters"
+                });
+            }
+            loggedInUser.about = about;
+        }
+
+        // ---------------- IMAGE UPLOAD ----------------
+        if (req.file) {
+            console.log("File detected, size:", req.file.buffer.length, "bytes");
+            console.log("Starting Cloudinary upload...");
+
+            const uploadResult = await uploadImageCloudinary(req.file.buffer);
+            loggedInUser.profilePicture = uploadResult.secure_url;
+        } else {
+            console.log("No file uploaded, updating text fields only");
+        }
+
+        // ---------------- SAVE USER ----------------
+        console.log("Saving user to database...");
+        await loggedInUser.save();
+
+        // ---------------- FETCH FRESH USER ----------------
+        const freshUser = await UserModel.findById(loggedInUser._id)
+            .select("username about profilePicture");
+
+        return res.status(200).json({
+            message: "Profile updated successfully",
+            user: freshUser,
+        });
+
+    } catch (e) {
+        // console.error("UPDATE PROFILE ERROR:", e);
+        return res.status(500).json({
+            message: "Internal Server Error",
+            error: e.message,
+        });
+    }
+}
+
+export async function logout(req,res){
+    try{
+        const token = req.cookies.token;
+        if (!token) return res.status(400).json({ message: "No token to logout" });
+        await blacklistedTokenModel.create({token});
+        console.log(`${token} is blacklisted` );
+
+        res.clearCookie("token",token);
+        return res.status(200).json({message:"User logged out successfully"});
+    }catch (e) {
+        return res.status(500).json({message: `Logout error: ${e.message}`});
+    }
+}
+
+export async function getFriendProfile(req, res) {
+    try {
+        const user = await UserModel.findById(req.params.id).select("username about profilePicture");
+
+        if (!user) return res.status(404).json({message: "User not found"});
+        return res.status(200).json(user);
+    } catch (e) {
+        console.error("GET USER PROFILE ERROR:", e);
+        return res.status(500).json({message: "Internal Server Error", error: e.message});
+    }
+}
+
+export async function getAllUsers(req, res) {
+    try {
+        const page = Number(req.query.page) || 1;
+        const limit = Number(req.query.limit) || 20;
+        const skip = (page - 1) * limit;
+
+        const users = await UserModel.find({
+            _id: { $ne: req.user._id }   // exclude logged-in user
+        })
+            .select("username about profilePicture")
+            .sort({ createdAt: -1 })        // newest first
+            .skip(skip)
+            .limit(limit);
+
+        const totalUsers = await UserModel.countDocuments({
+            _id: { $ne: req.user._id }
+        });
+
+        return res.status(200).json({
+            page,
+            totalPages: Math.ceil(totalUsers / limit),
+            totalUsers,
+            users
+        });
+
+    } catch (e) {
+        console.error("GET ALL USERS ERROR:", e);
+        return res.status(500).json({
+            message: "Internal Server Error",
+            error: e.message
+        });
     }
 }

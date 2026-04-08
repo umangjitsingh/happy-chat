@@ -5,7 +5,7 @@ export function generateToken(id){
         { id }, 
         process.env.JWT_SECRET, 
         {
-            expiresIn: '1d',
+            expiresIn: '10d',
             algorithm: 'HS256'  // Explicitly specify signing algorithm
         }
     );

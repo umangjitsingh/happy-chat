@@ -1,3 +1,6 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import nodemailer from 'nodemailer';
 import {htmlData} from "../../whatsapp-data-main/EmailOtpFormat.js";
 
@@ -19,13 +22,13 @@ const verifyConnection=async ()=>{
     }
 }
 
-const sendOtpToMail=async (email)=>{
+const sendOtpToMail=async (email,otp)=>{
     try {
         const info = await transporter.sendMail({
             from: `happy chat ${process.env.EMAIL_USER}`,
             to: email,
             subject: 'Verification Code',
-            html: htmlData,
+            html: htmlData(otp)
         });
         console.log("Email sent successfully:", info.response);
     } catch (err) {

@@ -1,4 +1,5 @@
-import mongoose from "mongoose"
+import mongoose from "mongoose";
+import UserModel from "../models/user.model.js";
 
 const connectDB = async () => {
     try {
@@ -8,9 +9,8 @@ const connectDB = async () => {
             serverSelectionTimeoutMS: 5000, // Timeout for server selection
             socketTimeoutMS: 45000, // Close sockets after 45 seconds of inactivity
         })
-        
-        console.log(`MongoDB connected: ${conn.connection.host}`)
-        
+
+        console.log("MongoDB connected:", conn.connection.name)
         // Handle connection events
         mongoose.connection.on('error', (err) => {
             console.error(`MongoDB connection error: ${err}`)

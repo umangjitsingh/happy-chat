@@ -8,14 +8,30 @@
             <requestState>
               <option name="body">
                 <bodyState>
-                  <option name="raw" value="{&#10;  &#10;  &quot;email&quot;: &quot;lakha@gmail.com&quot;,&#10;  &quot;password&quot;: &quot;lakha&quot;&#10;}" />
-                  <option name="type" value="JSON" />
+                  <option name="formData">
+                    <list>
+                      <formDataParameterState>
+                        <option name="key" value="username" />
+                        <option name="value" value="umang" />
+                      </formDataParameterState>
+                      <formDataParameterState>
+                        <option name="key" value="about" />
+                        <option name="value" value="i am a webdev" />
+                      </formDataParameterState>
+                      <formDataParameterState>
+                        <option name="key" value="profilePicture" />
+                        <option name="type" value="FILE" />
+                        <option name="value" value="C:\Users\umang\OneDrive\Pictures\Screenshots\Screenshot (2).png" />
+                      </formDataParameterState>
+                    </list>
+                  </option>
+                  <option name="type" value="FORM_DATA" />
                 </bodyState>
               </option>
               <option name="id" value="10ff08e7-5198-4bd8-b85b-80e42424e260" />
-              <option name="method" value="GET" />
+              <option name="method" value="POST" />
               <option name="name" value="Draft" />
-              <option name="url" value="http://localhost:8080/api/auth/logout" />
+              <option name="url" value="http://localhost:8080/api/edit/profile" />
             </requestState>
           </list>
         </option>

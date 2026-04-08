@@ -1,11 +1,11 @@
-export const htmlData = `
+export const htmlData = (otp) => `
     <div style="font-family: Arial, sans-serif; color: #333; line-height: 1.6;">
       <h2 style="color: #075e54;">🔐 WhatsApp Web Verification</h2>
-      
+
       <p>Hi there,</p>
-      
+
       <p>Your one-time password (OTP) to verify your WhatsApp Web account is:</p>
-      
+
       <h1 style="background: #e0f7fa; color: #000; padding: 10px 20px; display: inline-block; border-radius: 5px; letter-spacing: 2px;">
         ${otp}
       </h1>

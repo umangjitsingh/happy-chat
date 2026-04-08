@@ -1,3 +1,5 @@
+dotenv.config();
+import dotenv from "dotenv";
 import twilio from "twilio";
 
 const accountSid = process.env.TWILIO_ACCOUNT_SID;
@@ -13,7 +15,6 @@ export const sendOtpToPhoneNumber = async (phoneNumber) => {
                 to: phoneNumber,
                 channel: "sms"
             })
-        console.log("twilio response for sending ==>", response);
         return response
     } catch (err) {
         console.error(err);
@@ -21,7 +22,10 @@ export const sendOtpToPhoneNumber = async (phoneNumber) => {
     }
 };
 
-export const verifyOtp = async (phoneNumber, otp) => {
+
+
+
+export const verifyOtpTwilio = async (phoneNumber, otp) => {
     try {
         const response = await client.verify.v2.services(process.env.TWILIO_SERVICE_SID)
             .verificationChecks
@@ -29,7 +33,7 @@ export const verifyOtp = async (phoneNumber, otp) => {
                 to: phoneNumber,
                code:otp
             })
-        console.log("twilio response for verification ==>", response);
+
         return response
     } catch (err) {
         console.error(err);
